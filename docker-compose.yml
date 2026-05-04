@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  anime_bot:
+    build: .
+    container_name: anime_bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data   # SQLite database persistence
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
